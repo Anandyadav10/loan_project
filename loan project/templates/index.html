@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLoan - Advanced Loan Approval System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <style>
+        /* Advanced Loan Approval System Styles */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --dark-color: #1f2937;
+    --light-color: #f8fafc;
+    --border-color: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-element {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-element:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-element:nth-child(2) {
+    top: 60%;
+    left: 80%;
+    animation-delay: 2s;
+}
+
+.floating-element:nth-child(3) {
+    top: 80%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+.floating-element:nth-child(4) {
+    top: 40%;
+    left: 70%;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* App Container */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.app-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Progress Bar */
+.progress-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--border-color);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.step-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.progress-step.active .step-number {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.progress-step.active .step-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.progress-step.completed .step-number {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.progress-step.completed .step-label {
+    color: var(--secondary-color);
+}
+
+.progress-line {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border-color);
+    z-index: -1;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+/* Form Container */
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-xl);
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.step-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.step-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.step-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: var(--primary-color);
+}
+
+.form-group input:invalid {
+    border-color: var(--danger-color);
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.8rem;
+    min-height: 1.2rem;
+    display: block;
+}
+
+/* Step Navigation */
+.step-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--light-color);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+.btn-success {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Review Section */
+.review-section {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.review-card {
+    background: var(--light-color);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.review-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.review-content {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-label {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.review-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Loan Summary */
+.loan-summary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.loan-summary h3 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+}
+
+.summary-item .label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.summary-item .value {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-content {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-progress {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.loading-bar {
+    height: 100%;
+    background: var(--primary-color);
+    width: 0%;
+    animation: loadingProgress 3s ease-in-out infinite;
+}
+
+@keyframes loadingProgress {
+    0% { width: 0%; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    animation: modalSlideIn 0.5s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Success Animation */
+.success-animation {
+    margin-bottom: 1.5rem;
+}
+
+.checkmark-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.checkmark {
+    width: 40px;
+    height: 40px;
+    border: 4px solid white;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg);
+    animation: checkmarkDraw 0.5s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+@keyframes checkmarkDraw {
+    to {
+        opacity: 1;
+    }
+}
+
+.result-summary {
+    background: var(--light-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 1.5rem 0;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+.result-item .label {
+    color: var(--text-secondary);
+}
+
+.result-item .value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-menu {
+        gap: 1rem;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .progress-bar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .progress-line {
+        display: none;
+    }
+    
+    .step-navigation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus styles for accessibility */
+.form-group input:focus,
+.form-group select:focus,
+.btn:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Employment Details Animation */
+.employment-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.employment-details.show {
+    max-height: 500px;
+}
+
+/* Input validation states */
+.form-group input.valid {
+    border-color: var(--secondary-color);
+}
+
+.form-group input.invalid {
+    border-color: var(--danger-color);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+    </style>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="background-animation">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <span>SmartLoan</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active">Apply Now</a>
+                <a href="#" class="nav-link">Check Status</a>
+                <a href="#" class="nav-link">Help</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Personal Info</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Employment</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Financial</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <span class="step-number">4</span>
+                        <span class="step-label">Review</span>
+                    </div>
+                </div>
+                <div class="progress-line">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Loan Application Form -->
+            <div class="form-container">
+                <form id="loanForm" class="loan-form">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" id="step1">
+                        <div class="step-header">
+                            <h2>Personal Information</h2>
+                            <p>Let's get to know you better</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth *</label>
+                                <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="ssn">Social Security Number *</label>
+                                <input type="text" id="ssn" name="ssn" placeholder="XXX-XX-XXXX" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation">
+                            <button type="button" class="btn btn-primary next-step" data-next="2">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Employment Details -->
+                    <div class="form-step" id="step2">
+                        <div class="step-header">
+                            <h2>Employment Information</h2>
+                            <p>Tell us about your employment status</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="employmentStatus">Employment Status *</label>
+                            <select id="employmentStatus" name="employmentStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="employed">Employed</option>
+                                <option value="self-employed">Self-Employed</option>
+                                <option value="unemployed">Unemployed</option>
+                                <option value="retired">Retired</option>
+                                <option value="student">Student</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+                        
+                        <div class="employment-details">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="employerName">Employer Name *</label>
+                                    <input type="text" id="employerName" name="employerName">
+                                    <span class="error-message"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jobTitle">Job Title *</label>
+                                    <input type="text" id="jobTitle" name="jobTitle">
+                                    <span class="error-message"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="annualIncome">Annual Income *</label>
+                                    <input type="number" id="annualIncome" name="annualIncome" min="0" step="1000">
+                                    <span class="error-message"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="yearsAtJob">Years at Current Job *</label>
+                                    <input type="number" id="yearsAtJob" name="yearsAtJob" min="0" max="50">
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation">
+                            <button type="button" class="btn btn-secondary prev-step" data-prev="1">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" class="btn btn-primary next-step" data-next="3">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Financial Information -->
+                    <div class="form-step" id="step3">
+                        <div class="step-header">
+                            <h2>Financial Information</h2>
+                            <p>Help us understand your financial situation</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="loanAmount">Loan Amount Requested *</label>
+                                <input type="number" id="loanAmount" name="loanAmount" min="1000" max="1000000" step="1000">
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="loanPurpose">Loan Purpose *</label>
+                                <select id="loanPurpose" name="loanPurpose" required>
+                                    <option value="">Select Purpose</option>
+                                    <option value="home">Home Purchase</option>
+                                    <option value="auto">Auto Purchase</option>
+                                    <option value="personal">Personal</option>
+                                    <option value="business">Business</option>
+                                    <option value="education">Education</option>
+                                    <option value="debt-consolidation">Debt Consolidation</option>
+                                </select>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="creditScore">Credit Score *</label>
+                                <input type="number" id="creditScore" name="creditScore" min="300" max="850">
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="monthlyDebt">Monthly Debt Payments *</label>
+                                <input type="number" id="monthlyDebt" name="monthlyDebt" min="0" step="100">
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="monthlyHousing">Monthly Housing Payment *</label>
+                                <input type="number" id="monthlyHousing" name="monthlyHousing" min="0" step="100">
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bankruptcy">Have you filed for bankruptcy in the last 7 years? *</label>
+                                <select id="bankruptcy" name="bankruptcy" required>
+                                    <option value="">Select</option>
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation">
+                            <button type="button" class="btn btn-secondary prev-step" data-prev="2">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" class="btn btn-primary next-step" data-next="4">
+                                Review Application <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Review and Submit -->
+                    <div class="form-step" id="step4">
+                        <div class="step-header">
+                            <h2>Review Your Application</h2>
+                            <p>Please review your information before submitting</p>
+                        </div>
+                        
+                        <div class="review-section">
+                            <div class="review-card">
+                                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                                <div class="review-content" id="reviewPersonal"></div>
+                            </div>
+                            
+                            <div class="review-card">
+                                <h3><i class="fas fa-briefcase"></i> Employment Details</h3>
+                                <div class="review-content" id="reviewEmployment"></div>
+                            </div>
+                            
+                            <div class="review-card">
+                                <h3><i class="fas fa-dollar-sign"></i> Financial Information</h3>
+                                <div class="review-content" id="reviewFinancial"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="loan-summary">
+                            <h3>Loan Summary</h3>
+                            <div class="summary-grid">
+                                <div class="summary-item">
+                                    <span class="label">Requested Amount:</span>
+                                    <span class="value" id="summaryAmount">$0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Estimated Monthly Payment:</span>
+                                    <span class="value" id="summaryPayment">$0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Estimated Interest Rate:</span>
+                                    <span class="value" id="summaryRate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation">
+                            <button type="button" class="btn btn-secondary prev-step" data-prev="3">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="submit" class="btn btn-success submit-btn">
+                                <i class="fas fa-paper-plane"></i> Submit Application
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Processing Your Application</h3>
+                <p>Our AI is analyzing your information...</p>
+                <div class="loading-progress">
+                    <div class="loading-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="modal" id="successModal">
+            <div class="modal-content">
+                <div class="success-animation">
+                    <div class="checkmark-circle">
+                        <div class="checkmark"></div>
+                    </div>
+                </div>
+                <h2>Application Submitted Successfully!</h2>
+                <p>Your loan application has been received and is being processed.</p>
+                <div class="result-summary">
+                    <div class="result-item">
+                        <span class="label">Application ID:</span>
+                        <span class="value" id="applicationId"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Status:</span>
+                        <span class="value" id="applicationStatus"></span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="closeModal()">
+                    Continue <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+        // Advanced Loan Approval System JavaScript
+
+class LoanApplicationSystem {
+    constructor() {
+        this.currentStep = 1;
+        this.totalSteps = 4;
+        this.formData = {};
+        this.init();
+    }
+
+    init() {
+        this.setupEventListeners();
+        this.setupFormValidation();
+        this.setupProgressBar();
+        this.setupAnimations();
+        this.setupRealTimeCalculations();
+    }
+
+    setupEventListeners() {
+        // Next step buttons
+        document.querySelectorAll('.next-step').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const nextStep = parseInt(e.target.dataset.next);
+                this.validateAndProceed(nextStep);
+            });
+        });
+
+        // Previous step buttons
+        document.querySelectorAll('.prev-step').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const prevStep = parseInt(e.target.dataset.prev);
+                this.goToStep(prevStep);
+            });
+        });
+
+        // Progress step clicks
+        document.querySelectorAll('.progress-step').forEach(step => {
+            step.addEventListener('click', (e) => {
+                const stepNumber = parseInt(e.currentTarget.dataset.step);
+                if (stepNumber <= this.currentStep) {
+                    this.goToStep(stepNumber);
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('loanForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.submitApplication();
+        });
+
+        // Employment status change
+        document.getElementById('employmentStatus').addEventListener('change', (e) => {
+            this.toggleEmploymentDetails(e.target.value);
+        });
+
+        // Real-time validation
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('blur', () => this.validateField(input));
+            input.addEventListener('input', () => this.clearFieldError(input));
+        });
+
+        // Input formatting
+        this.setupInputFormatting();
+    }
+
+    setupFormValidation() {
+        this.validationRules = {
+            firstName: {
+                required: true,
+                minLength: 2,
+                pattern: /^[a-zA-Z\\s]+$/,
+                message: 'Please enter a valid first name'
+            },
+            lastName: {
+                required: true,
+                minLength: 2,
+                pattern: /^[a-zA-Z\\s]+$/,
+                message: 'Please enter a valid last name'
+            },
+            email: {
+                required: true,
+                pattern: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/,
+                message: 'Please enter a valid email address'
+            },
+            phone: {
+                required: true,
+                pattern: /^[\\d\\s\\-\\(\\)]+$/,
+                message: 'Please enter a valid phone number'
+            },
+            dateOfBirth: {
+                required: true,
+                custom: (value) => {
+                    const date = new Date(value);
+                    const today = new Date();
+                    const age = today.getFullYear() - date.getFullYear();
+                    return age >= 18 && age <= 100;
+                },
+                message: 'You must be between 18 and 100 years old'
+            },
+            ssn: {
+                required: true,
+                pattern: /^\\d{3}-\\d{2}-\\d{4}$/,
+                message: 'Please enter SSN in format XXX-XX-XXXX'
+            },
+            employmentStatus: {
+                required: true,
+                message: 'Please select your employment status'
+            },
+            employerName: {
+                required: () => document.getElementById('employmentStatus').value === 'employed',
+                message: 'Please enter your employer name'
+            },
+            jobTitle: {
+                required: () => document.getElementById('employmentStatus').value === 'employed',
+                message: 'Please enter your job title'
+            },
+            annualIncome: {
+                required: true,
+                min: 0,
+                message: 'Please enter your annual income'
+            },
+            yearsAtJob: {
+                required: true,
+                min: 0,
+                max: 50,
+                message: 'Please enter valid years at job'
+            },
+            loanAmount: {
+                required: true,
+                min: 1000,
+                max: 1000000,
+                message: 'Loan amount must be between $1,000 and $1,000,000'
+            },
+            loanPurpose: {
+                required: true,
+                message: 'Please select loan purpose'
+            },
+            creditScore: {
+                required: true,
+                min: 300,
+                max: 850,
+                message: 'Credit score must be between 300 and 850'
+            },
+            monthlyDebt: {
+                required: true,
+                min: 0,
+                message: 'Please enter your monthly debt payments'
+            },
+            monthlyHousing: {
+                required: true,
+                min: 0,
+                message: 'Please enter your monthly housing payment'
+            },
+            bankruptcy: {
+                required: true,
+                message: 'Please select bankruptcy status'
+            }
+        };
+    }
+
+    setupProgressBar() {
+        this.updateProgressBar();
+    }
+
+    setupAnimations() {
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.form-group').forEach(el => {
+            observer.observe(el);
+        });
+    }
+
+    setupRealTimeCalculations() {
+        // Calculate estimated monthly payment
+        document.getElementById('loanAmount').addEventListener('input', () => {
+            this.calculateLoanSummary();
+        });
+
+        document.getElementById('creditScore').addEventListener('input', () => {
+            this.calculateLoanSummary();
+        });
+    }
+
+    setupInputFormatting() {
+        // SSN formatting
+        const ssnInput = document.getElementById('ssn');
+        ssnInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\\D/g, '');
+            if (value.length >= 6) {
+                value = value.slice(0, 3) + '-' + value.slice(3, 5) + '-' + value.slice(5, 9);
+            } else if (value.length >= 4) {
+                value = value.slice(0, 3) + '-' + value.slice(3);
+            }
+            e.target.value = value;
+        });
+
+        // Phone formatting
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\\D/g, '');
+            if (value.length >= 6) {
+                value = '(' + value.slice(0, 3) + ') ' + value.slice(3, 6) + '-' + value.slice(6, 10);
+            } else if (value.length >= 4) {
+                value = '(' + value.slice(0, 3) + ') ' + value.slice(3);
+            } else if (value.length >= 1) {
+                value = '(' + value;
+            }
+            e.target.value = value;
+        });
+
+        // Currency formatting
+        const currencyInputs = ['loanAmount', 'annualIncome', 'monthlyDebt', 'monthlyHousing'];
+        currencyInputs.forEach(id => {
+            const input = document.getElementById(id);
+            if (input) {
+                input.addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/[^\\d]/g, '');
+                    if (value) {
+                        value = parseInt(value).toLocaleString();
+                    }
+                    e.target.value = value;
+                });
+            }
+        });
+    }
+
+    validateField(field) {
+        const fieldName = field.name;
+        const fieldValue = field.value.trim();
+        const rules = this.validationRules[fieldName];
+
+        if (!rules) return true;
+
+        let isValid = true;
+        let errorMessage = '';
+
+        // Check required
+        if (rules.required) {
+            const isRequired = typeof rules.required === 'function' ? rules.required() : rules.required;
+            if (isRequired && !fieldValue) {
+                isValid = false;
+                errorMessage = rules.message || 'This field is required';
+            }
+        }
+
+        // Check min length
+        if (isValid && rules.minLength && fieldValue.length < rules.minLength) {
+            isValid = false;
+            errorMessage = `Minimum length is ${rules.minLength} characters`;
+        }
+
+        // Check pattern
+        if (isValid && rules.pattern && !rules.pattern.test(fieldValue)) {
+            isValid = false;
+            errorMessage = rules.message || 'Please enter a valid value';
+        }
+
+        // Check min/max values
+        if (isValid && rules.min !== undefined && parseFloat(fieldValue) < rules.min) {
+            isValid = false;
+            errorMessage = `Minimum value is ${rules.min}`;
+        }
+
+        if (isValid && rules.max !== undefined && parseFloat(fieldValue) > rules.max) {
+            isValid = false;
+            errorMessage = `Maximum value is ${rules.max}`;
+        }
+
+        // Custom validation
+        if (isValid && rules.custom && !rules.custom(fieldValue)) {
+            isValid = false;
+            errorMessage = rules.message || 'Please enter a valid value';
+        }
+
+        // Display error or clear it
+        this.displayFieldError(field, errorMessage, isValid);
+        return isValid;
+    }
+
+    displayFieldError(field, message, isValid) {
+        const errorElement = field.parentElement.querySelector('.error-message');
+        if (isValid) {
+            field.classList.remove('invalid');
+            field.classList.add('valid');
+            errorElement.textContent = '';
+        } else {
+            field.classList.remove('valid');
+            field.classList.add('invalid');
+            errorElement.textContent = message;
+        }
+    }
+
+    clearFieldError(field) {
+        const errorElement = field.parentElement.querySelector('.error-message');
+        field.classList.remove('invalid');
+        errorElement.textContent = '';
+    }
+
+    validateStep(stepNumber) {
+        const stepElement = document.getElementById(`step${stepNumber}`);
+        const fields = stepElement.querySelectorAll('input[required], select[required]');
+        let isValid = true;
+
+        fields.forEach(field => {
+            if (!this.validateField(field)) {
+                isValid = false;
+            }
+        });
+
+        return isValid;
+    }
+
+    validateAndProceed(nextStep) {
+        if (this.validateStep(this.currentStep)) {
+            this.saveStepData();
+            this.goToStep(nextStep);
+        } else {
+            this.showValidationError();
+        }
+    }
+
+    saveStepData() {
+        const stepElement = document.getElementById(`step${this.currentStep}`);
+        const fields = stepElement.querySelectorAll('input, select');
+        
+        fields.forEach(field => {
+            if (field.name) {
+                this.formData[field.name] = field.value;
+            }
+        });
+    }
+
+    goToStep(stepNumber) {
+        if (stepNumber < 1 || stepNumber > this.totalSteps) return;
+
+        // Hide current step
+        document.getElementById(`step${this.currentStep}`).classList.remove('active');
+        
+        // Show new step
+        this.currentStep = stepNumber;
+        document.getElementById(`step${this.currentStep}`).classList.add('active');
+        
+        // Update progress bar
+        this.updateProgressBar();
+        
+        // If going to review step, populate review data
+        if (stepNumber === 4) {
+            this.populateReviewData();
+        }
+    }
+
+    updateProgressBar() {
+        // Update progress steps
+        document.querySelectorAll('.progress-step').forEach((step, index) => {
+            const stepNumber = index + 1;
+            step.classList.remove('active', 'completed');
+            
+            if (stepNumber < this.currentStep) {
+                step.classList.add('completed');
+            } else if (stepNumber === this.currentStep) {
+                step.classList.add('active');
+            }
+        });
+
+        // Update progress fill
+        const progressFill = document.querySelector('.progress-fill');
+        const progressPercentage = ((this.currentStep - 1) / (this.totalSteps - 1)) * 100;
+        progressFill.style.width = `${progressPercentage}%`;
+    }
+
+    toggleEmploymentDetails(status) {
+        const employmentDetails = document.querySelector('.employment-details');
+        const requiredFields = employmentDetails.querySelectorAll('input');
+        
+        if (status === 'employed') {
+            employmentDetails.classList.add('show');
+            requiredFields.forEach(field => {
+                field.setAttribute('required', 'required');
+            });
+        } else {
+            employmentDetails.classList.remove('show');
+            requiredFields.forEach(field => {
+                field.removeAttribute('required');
+            });
+        }
+    }
+
+    calculateLoanSummary() {
+        const loanAmount = parseFloat(document.getElementById('loanAmount').value.replace(/,/g, '')) || 0;
+        const creditScore = parseInt(document.getElementById('creditScore').value) || 0;
+        
+        // Calculate interest rate based on credit score
+        let interestRate = this.calculateInterestRate(creditScore);
+        
+        // Calculate estimated monthly payment (5-year loan)
+        const monthlyRate = interestRate / 100 / 12;
+        const numberOfPayments = 60; // 5 years
+        let monthlyPayment = 0;
+        
+        if (monthlyRate > 0) {
+            monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+                           (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+        }
+        
+        // Update summary
+        document.getElementById('summaryAmount').textContent = `$${loanAmount.toLocaleString()}`;
+        document.getElementById('summaryPayment').textContent = `$${monthlyPayment.toFixed(0)}`;
+        document.getElementById('summaryRate').textContent = `${interestRate.toFixed(1)}%`;
+    }
+
+    calculateInterestRate(creditScore) {
+        if (creditScore >= 800) return 3.5;
+        if (creditScore >= 740) return 4.0;
+        if (creditScore >= 670) return 5.5;
+        if (creditScore >= 580) return 8.0;
+        if (creditScore >= 500) return 12.0;
+        return 15.0;
+    }
+
+    populateReviewData() {
+        // Personal Information
+        const personalData = [
+            { label: 'Full Name', value: `${this.formData.firstName} ${this.formData.lastName}` },
+            { label: 'Email', value: this.formData.email },
+            { label: 'Phone', value: this.formData.phone },
+            { label: 'Date of Birth', value: this.formData.dateOfBirth },
+            { label: 'SSN', value: this.formData.ssn }
+        ];
+        
+        this.populateReviewSection('reviewPersonal', personalData);
+        
+        // Employment Details
+        const employmentData = [
+            { label: 'Employment Status', value: this.formData.employmentStatus },
+            { label: 'Annual Income', value: `$${parseFloat(this.formData.annualIncome).toLocaleString()}` },
+            { label: 'Years at Job', value: this.formData.yearsAtJob }
+        ];
+        
+        if (this.formData.employmentStatus === 'employed') {
+            employmentData.splice(1, 0, 
+                { label: 'Employer', value: this.formData.employerName },
+                { label: 'Job Title', value: this.formData.jobTitle }
+            );
+        }
+        
+        this.populateReviewSection('reviewEmployment', employmentData);
+        
+        // Financial Information
+        const financialData = [
+            { label: 'Loan Amount', value: `$${parseFloat(this.formData.loanAmount).toLocaleString()}` },
+            { label: 'Loan Purpose', value: this.formData.loanPurpose },
+            { label: 'Credit Score', value: this.formData.creditScore },
+            { label: 'Monthly Debt', value: `$${parseFloat(this.formData.monthlyDebt).toLocaleString()}` },
+            { label: 'Monthly Housing', value: `$${parseFloat(this.formData.monthlyHousing).toLocaleString()}` },
+            { label: 'Bankruptcy', value: this.formData.bankruptcy }
+        ];
+        
+        this.populateReviewSection('reviewFinancial', financialData);
+        
+        // Calculate final loan summary
+        this.calculateLoanSummary();
+    }
+
+    populateReviewSection(sectionId, data) {
+        const section = document.getElementById(sectionId);
+        section.innerHTML = '';
+        
+        data.forEach(item => {
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'review-item';
+            reviewItem.innerHTML = `
+                <span class="review-label">${item.label}:</span>
+                <span class="review-value">${item.value}</span>
+            `;
+            section.appendChild(reviewItem);
+        });
+    }
+
+    showValidationError() {
+        // Create a temporary error message
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'validation-error';
+        errorDiv.innerHTML = `
+            <i class="fas fa-exclamation-triangle"></i>
+            Please correct the errors in the form before proceeding.
+        `;
+        
+        const stepElement = document.getElementById(`step${this.currentStep}`);
+        stepElement.insertBefore(errorDiv, stepElement.firstChild);
+        
+        // Remove error after 3 seconds
+        setTimeout(() => {
+            errorDiv.remove();
+        }, 3000);
+        
+        // Scroll to first error
+        const firstError = stepElement.querySelector('.invalid');
+        if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstError.focus();
+        }
+    }
+
+    async submitApplication() {
+        // Show loading overlay
+        document.getElementById('loadingOverlay').classList.add('active');
+        
+        // Simulate processing time
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        
+        // Generate application ID
+        const applicationId = 'APP' + Date.now().toString().slice(-8);
+        const applicationStatus = this.calculateApplicationStatus();
+        
+        // Update success modal
+        document.getElementById('applicationId').textContent = applicationId;
+        document.getElementById('applicationStatus').textContent = applicationStatus;
+        
+        // Hide loading and show success
+        document.getElementById('loadingOverlay').classList.remove('active');
+        document.getElementById('successModal').classList.add('active');
+        
+        // Save to local storage
+        this.saveApplicationData(applicationId, applicationStatus);
+    }
+
+    calculateApplicationStatus() {
+        // Simple approval logic based on credit score and debt-to-income ratio
+        const creditScore = parseInt(this.formData.creditScore);
+        const annualIncome = parseFloat(this.formData.annualIncome);
+        const monthlyDebt = parseFloat(this.formData.monthlyDebt);
+        const monthlyHousing = parseFloat(this.formData.monthlyHousing);
+        const loanAmount = parseFloat(this.formData.loanAmount);
+        
+        const monthlyIncome = annualIncome / 12;
+        const debtToIncomeRatio = ((monthlyDebt + monthlyHousing) / monthlyIncome) * 100;
+        
+        if (creditScore >= 700 && debtToIncomeRatio < 40 && this.formData.bankruptcy === 'no') {
+            return 'APPROVED';
+        } else if (creditScore >= 600 && debtToIncomeRatio < 50 && this.formData.bankruptcy === 'no') {
+            return 'PENDING REVIEW';
+        } else {
+            return 'REQUIRES ADDITIONAL DOCUMENTATION';
+        }
+    }
+
+    saveApplicationData(applicationId, status) {
+        const applicationData = {
+            id: applicationId,
+            status: status,
+            submittedAt: new Date().toISOString(),
+            formData: this.formData
+        };
+        
+        // Save to localStorage
+        let applications = JSON.parse(localStorage.getItem('loanApplications') || '[]');
+        applications.push(applicationData);
+        localStorage.setItem('loanApplications', JSON.stringify(applications));
+    }
+
+    showValidationError() {
+        // Shake animation for invalid fields
+        const invalidFields = document.querySelectorAll('.invalid');
+        invalidFields.forEach(field => {
+            field.style.animation = 'shake 0.5s ease-in-out';
+            setTimeout(() => {
+                field.style.animation = '';
+            }, 500);
+        });
+    }
+}
+
+// Close modal function
+function closeModal() {
+    document.getElementById('successModal').classList.remove('active');
+    // Reset form or redirect
+    window.location.reload();
+}
+
+// Initialize the system when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    new LoanApplicationSystem();
+});
+
+// Add shake animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+`;
+document.head.appendChild(style);
+    </script>
+</body>
+</html>
